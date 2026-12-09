@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The size n = 1 is included. The root tuple is empty at n = 0, which lies outside the frozen statement.",
+      "clause": "positive-indexed-nonzero-roots",
+      "conclusion": "Every family in this domain is subject to both the inequality and the conditional equality conclusion.",
+      "definitions": "Fin n represents the n positions of the ordered tuple, starting at index zero. Values in distinct positions may coincide.",
+      "dependencies": "Fin n, the complex numbers, and the order on natural numbers are the types needed for these binders.",
+      "hypotheses": "The bound 1 ≤ n makes the first index available. The condition ∀ j, z j ≠ 0 excludes zero from the indexed tuple.",
+      "nonvacuity": "The family with all entries equal to 1 satisfies the domain conditions for each positive n and includes repeated roots for n greater than one.",
+      "quantifiers": "The outer quantifiers range over every positive natural n and every n-entry complex family. Each index must satisfy the nonzero hypothesis.",
+      "scope_and_credit": "Tang and Zhang specify nonzero complex roots in Conjecture 6.3, page 31. The finite list of roots and sums are interpreted for positive n in the frozen statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 and z₁ = a, the polynomial is X(X−a). Repeated entries produce repeated factors in higher degree.",
+      "clause": "normalized-polynomial",
+      "conclusion": "The constructed polynomial is monic of degree n+1 with the prescribed nonzero roots and the simple root at zero.",
+      "definitions": "Polynomial.X is the indeterminate and Polynomial.C embeds each complex root as a constant. The factor X supplies the root at the origin.",
+      "dependencies": "The finite product ranges over all elements of Fin n. Polynomial subtraction and multiplication are over the complex coefficient field.",
+      "hypotheses": "All factors X − C(z j) are nonzero at the origin by the domain hypothesis, so the additional root at zero is simple.",
+      "nonvacuity": "The tuple (1, 1) gives X(X−1)² and meets the source assumptions, so the product handles repeated roots directly.",
+      "quantifiers": "For every tuple z chosen by the target, the definition multiplies one linear factor for each index of Fin n.",
+      "scope_and_credit": "This is the normalization used by Tang and Zhang in Section 1.4, page 6, and Conjecture 6.3, page 31.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For z = (1, 1, 1), the derivative is (X−1)²(4X−1). The root 1 contributes twice to the sum.",
+      "clause": "derivative-root-multiset",
+      "conclusion": "The left-hand side is the reciprocal-square moment of exactly the n critical points described in the frozen manuscript.",
+      "definitions": "Polynomial.derivative gives the formal derivative. Polynomial.roots supplies algebraic multiplicities and Multiset.map retains them in the real sum.",
+      "dependencies": "Splitting over ℂ accounts for the full degree. The nonzero constant term ensures the total Lean inverse agrees with the ordinary reciprocal at each root.",
+      "hypotheses": "The derivative has degree n in characteristic zero, and its value at zero is the product of the nonzero numbers −z_j. It splits over ℂ.",
+      "nonvacuity": "At n = 1 the derivative is 2X−a and the multiset has the single nonzero entry a/2.",
+      "quantifiers": "For each fixed z the left-hand side sums over the entire derivative root multiset, whose n entries need no chosen ordering.",
+      "scope_and_credit": "The derivative zeros are those of Conjecture 6.3, page 31. Section 1.4, page 6, explains why none vanish.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the derivative root is a/2. The left-hand side and the right-hand side each evaluate to 4/|a|².",
+      "clause": "inverse-square-bound",
+      "conclusion": "The derivative moment is at most three times the root moment plus the squared modulus of the sum of complex reciprocal roots.",
+      "definitions": "The real norm on ℂ is its modulus. On nonzero input, ‖w‖⁻¹ ^ 2 equals 1/|w|². Complex inversion takes place before the sum in the last term.",
+      "dependencies": "The left sum is over the derivative-root multiset and the right sums are over Fin n. The inequality compares real values after taking norms.",
+      "hypotheses": "The nonzero root condition and the nonzero derivative value at zero justify all reciprocals. There are no restrictions on arguments or multiplicities.",
+      "nonvacuity": "For z = (1, −1), the reciprocal sum in the phase term vanishes while the derivative roots ±1/√3 give a left-hand side of 6.",
+      "quantifiers": "The first conjunct applies to every positive size and every nonzero complex root family, including those outside the collinearity condition.",
+      "scope_and_credit": "The bound is equation (6.9) of Tang and Zhang. Their Theorem 6.1 gives the weaker degree-dependent bound and Proposition 6.4 verifies n = 2. The pinned TrureTuring result proves the general case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the coefficient 1 witnesses collinearity and the unique critical point a/2 yields equality.",
+      "clause": "collinear-sufficient-equality",
+      "conclusion": "Whenever all roots lie on that line, the two real expressions of (6.9) are equal. This is the implication stated in the source.",
+      "definitions": "The real span of the nonzero vector z₁ in ℂ is the unique real line through the origin and z₁. Coefficients of either sign are allowed.",
+      "dependencies": "Lean casts the real coefficient into ℂ for multiplication. The same lhs and rhs as in the bound are used in the equality.",
+      "hypotheses": "The positive size supplies the first index and the nonzero condition on that entry makes its real span a line.",
+      "nonvacuity": "The distinct roots (1, −1) lie on a line with coefficients 1 and −1 and attain equality. The admissible tuple (1, i) does not satisfy the antecedent.",
+      "quantifiers": "For each admissible tuple, the antecedent requires a real coefficient for every index, with the first root serving as the common direction.",
+      "scope_and_credit": "The sufficient condition immediately follows (6.9) on page 31. The converse is an additional result in the pinned TrureTuring theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6ced18407d8f616b37bacbf42216a2b40530ca2567a8b2ca99e67b4419b3dd0f",
+  "repository": "lean4human/L4H-20261209-080636-9386-TangZhangOrderMinusTwoSchoenberg",
+  "reviewer_operation": "site-review-5JLL45rWTlSUfuOikVHxEvD9WXtszBmgAiMOIJV9-Sk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original Conjecture 6.3 and frozen README specify the indexed nonzero complex roots, the polynomial with a simple root at zero, the complete multiset of derivative zeros, equation (6.9), and the implication from collinearity through the origin to equality. All five items are anchored to the frozen Lean bytes. The nonzero value of P′(0) justifies ordinary reciprocals without any further premise. The source states the sufficient equality direction and the fixed upstream proof supplies it for the entire domain.",
+  "source_digest": "6d9b9874ddeb4a799fb8115456262dbb92d6587b810634aace6d29b90f305b3a",
+  "target_id": "proposition"
+}
