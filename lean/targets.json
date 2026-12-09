@@ -24,6 +24,30 @@
           "value": "猜想将根的倒数的相位纳入上界，从而改进只含次数系数的倒数平方和估计。由 $|\\sum_j z_j^{-1}|^2\\le n\\sum_j|z_j|^{-2}$ 可推出定理 6.1。即使非零根互不相同，只要它们位于一条经过原点的直线上，也能在改进后的不等式中取等号。"
         }
       },
+      "review": {
+        "boundary_cases": "For n = 1 the critical point is z₁/2 and both sides equal 4/|z₁|². The multiset also covers higher-degree derivatives with repeated roots.",
+        "correspondence": {
+          "conclusion": "The reciprocal-square moment is bounded by three times the root moment plus the squared modulus of the sum of reciprocal roots. Collinearity through zero implies equality.",
+          "correspondence": "The derivative has degree n and splits over ℂ, so the root multiset supplies all n terms with multiplicity. Because z₁ is nonzero, a real multiple of z₁ is precisely a point of its line through the origin.",
+          "definitions": "The product X times the n monic linear factors represents the polynomial. Complex derivative roots are taken as a multiset and complex norms give the real moduli.",
+          "hypotheses": "The size is positive and the indexed complex roots are all nonzero. P′(0) equals the product of their negatives, so each derivative root also has nonzero modulus.",
+          "reviewer": "site-review-5JLL45rWTlSUfuOikVHxEvD9WXtszBmgAiMOIJV9-Sk",
+          "scope": "The target includes both source assertions for all admissible tuples. Tang and Zhang give the weaker bound in Theorem 6.1 and verify n = 2 in Proposition 6.4. The general proof and converse equality condition are supplied by TrureTuring.",
+          "source_statement": "The frozen README reproduces the two assertions of Tang and Zhang’s Conjecture 6.3 in arXiv:2508.10341v3, Section 6, page 31, using its normalized polynomial and derivative roots."
+        },
+        "dependencies": "The target uses Mathlib’s polynomial derivative and root multiset over ℂ, finite sums, and the complex norm. Identification with the mathematical sums uses the splitting of complex polynomials and the value P′(0).",
+        "domains": "The indices form Fin n for n ≥ 1. The polynomial and its roots are complex, the collinearity coefficients are real, and the moments are real.",
+        "evidence": {
+          "audit_sha256": "5d46aaaccff4772464369224651969883495b94dddea95a653a617407d58168d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6ced18407d8f616b37bacbf42216a2b40530ca2567a8b2ca99e67b4419b3dd0f"
+        },
+        "nonvacuity": "The roots (1, −1) satisfy the hypotheses, are collinear through zero and give equality with both sides equal to 6. The roots (1, i) also satisfy the domain hypotheses.",
+        "preparer": "site-publication-39f5299430b5fb9e6e58d4212b0c7f9b0e7c7955",
+        "reviewer": "site-review-5JLL45rWTlSUfuOikVHxEvD9WXtszBmgAiMOIJV9-Sk",
+        "source_sha256": "6d9b9874ddeb4a799fb8115456262dbb92d6587b810634aace6d29b90f305b3a",
+        "target_digest": "c7ed5d0871cc16b183da31d905c693c6e2475e4979a057efac61f1ecf03b59a3"
+      },
       "source": {
         "authors": [
           "Quanyu Tang",
@@ -35,7 +59,7 @@
         "revision": "39f5299430b5fb9e6e58d4212b0c7f9b0e7c7955",
         "sha256": "6d9b9874ddeb4a799fb8115456262dbb92d6587b810634aace6d29b90f305b3a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c7ed5d0871cc16b183da31d905c693c6e2475e4979a057efac61f1ecf03b59a3"
     }
   }

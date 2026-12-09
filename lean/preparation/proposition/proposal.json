@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ and let $z_1,\\ldots,z_n$ be nonzero complex numbers.",
+      "id": "positive-indexed-nonzero-roots",
+      "lean_fragment": "∀ (n : ℕ) (hn : 1 ≤ n) (z : Fin n → ℂ), (∀ j, z j ≠ 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set\n$$\nP(Z)=Z\\prod_{j=1}^{n}(Z-z_j),\n$$",
+      "id": "normalized-polynomial",
+      "lean_fragment": "noncomputable def tangZhangPolynomial {n : ℕ} (z : Fin n → ℂ) : Polynomial ℂ :=\n  Polynomial.X * ∏ j, (Polynomial.X - Polynomial.C (z j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and let $w_1,\\ldots,w_n$ be the zeros of $P'$ counted with multiplicity.",
+      "id": "derivative-root-multiset",
+      "lean_fragment": "let lhs := ((tangZhangPolynomial z).derivative.roots.map (fun w => ‖w‖⁻¹ ^ 2)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{k=1}^{n}\\frac{1}{|w_k|^2}\n\\le 3\\sum_{j=1}^{n}\\frac{1}{|z_j|^2}\n   + \\left|\\sum_{j=1}^{n}\\frac{1}{z_j}\\right|^2.",
+      "id": "inverse-square-bound",
+      "lean_fragment": "let lhs := ((tangZhangPolynomial z).derivative.roots.map (fun w => ‖w‖⁻¹ ^ 2)).sum\n    let rhs := 3 * (∑ j, ‖z j‖⁻¹ ^ 2) + ‖∑ j, (z j)⁻¹‖ ^ 2\n    lhs ≤ rhs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equality holds whenever $z_1,\\ldots,z_n$ are all on a single line through the origin.",
+      "id": "collinear-sufficient-equality",
+      "lean_fragment": "(∀ j, ∃ r : ℝ, z j = (r : ℂ) * z ⟨0, hn⟩) → lhs = rhs",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-39f5299430b5fb9e6e58d4212b0c7f9b0e7c7955",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the inequality and the sufficient equality condition for the full derivative root multiset. The fixed TrureTuring result proves the bound and both equality directions.",
+      "credit": "Quanyu Tang and Teng Zhang formulate Conjecture 6.3 in arXiv:2508.10341v3 and verify n = 2 in Proposition 6.4. TrureTuring’s TangZhangOrderMinusTwo.result proves the full conjecture at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "The inverse-square estimate refines the degree-dependent bound by using the phases of the reciprocal roots. Configurations on a real line through zero give equality.",
+      "statement": "Let $n\\ge 1$ and let $z_1,\\ldots,z_n$ be nonzero complex numbers. Set\n$$\nP(Z)=Z\\prod_{j=1}^{n}(Z-z_j),\n$$\nand let $w_1,\\ldots,w_n$ be the zeros of $P'$ counted with multiplicity. Prove or disprove the following conjecture.\n$$\n\\sum_{k=1}^{n}\\frac{1}{|w_k|^2}\n\\le 3\\sum_{j=1}^{n}\\frac{1}{|z_j|^2}\n   + \\left|\\sum_{j=1}^{n}\\frac{1}{z_j}\\right|^2.\n$$\nEquality holds whenever $z_1,\\ldots,z_n$ are all on a single line through the origin.",
+      "title": "Tang–Zhang’s order −2 Schoenberg-type inequality (Conjecture 6.3)"
+    },
+    "zh": {
+      "contribution": "Lean 目标对导数的完整根多重集表述不等式和取等充分条件。固定的 TrureTuring 声明证明该上界与取等条件的两个方向。",
+      "credit": "Quanyu Tang 和 Teng Zhang 在 arXiv:2508.10341v3 中提出猜想 6.3，并在命题 6.4 中验证 n = 2。TrureTuring 固定提交 837f9c718ae0607cf45876459311ba4677717d22 的 TangZhangOrderMinusTwo.result 证明完整猜想。",
+      "motivation": "这个估计把非零根倒数的相位纳入临界点倒数平方和的上界。所有非零根位于同一条过原点的直线上时取等。",
+      "statement": "设 $n\\ge 1$，$z_1,\\ldots,z_n$ 为非零复数。令\n$$\nP(Z)=Z\\prod_{j=1}^{n}(Z-z_j),\n$$\n并令 $w_1,\\ldots,w_n$ 为 $P'$ 的零点，按重数计。证明或否证如下猜想。\n$$\n\\sum_{k=1}^{n}\\frac{1}{|w_k|^2}\n\\le 3\\sum_{j=1}^{n}\\frac{1}{|z_j|^2}\n   + \\left|\\sum_{j=1}^{n}\\frac{1}{z_j}\\right|^2.\n$$\n当 $z_1,\\ldots,z_n$ 都位于同一条经过原点的直线上时，等号成立。",
+      "title": "Tang–Zhang 的 −2 阶 Schoenberg 型不等式（猜想 6.3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-080636-9386-TangZhangOrderMinusTwoSchoenberg",
+  "review_scope": {
+    "boundary_cases": "For n = 1 the critical point is z₁/2 and both sides equal 4/|z₁|². The multiset also covers higher-degree derivatives with repeated roots.",
+    "correspondence": {
+      "conclusion": "The reciprocal-square moment is bounded by three times the root moment plus the squared modulus of the sum of reciprocal roots. Collinearity through zero implies equality.",
+      "correspondence": "The derivative has degree n and splits over ℂ, so the root multiset supplies all n terms with multiplicity. Because z₁ is nonzero, a real multiple of z₁ is precisely a point of its line through the origin.",
+      "definitions": "The product X times the n monic linear factors represents the polynomial. Complex derivative roots are taken as a multiset and complex norms give the real moduli.",
+      "hypotheses": "The size is positive and the indexed complex roots are all nonzero. P′(0) equals the product of their negatives, so each derivative root also has nonzero modulus.",
+      "reviewer": "site-review-5JLL45rWTlSUfuOikVHxEvD9WXtszBmgAiMOIJV9-Sk",
+      "scope": "The target includes both source assertions for all admissible tuples. Tang and Zhang give the weaker bound in Theorem 6.1 and verify n = 2 in Proposition 6.4. The general proof and converse equality condition are supplied by TrureTuring.",
+      "source_statement": "The frozen README reproduces the two assertions of Tang and Zhang’s Conjecture 6.3 in arXiv:2508.10341v3, Section 6, page 31, using its normalized polynomial and derivative roots."
+    },
+    "dependencies": "The target uses Mathlib’s polynomial derivative and root multiset over ℂ, finite sums, and the complex norm. Identification with the mathematical sums uses the splitting of complex polynomials and the value P′(0).",
+    "domains": "The indices form Fin n for n ≥ 1. The polynomial and its roots are complex, the collinearity coefficients are real, and the moments are real.",
+    "nonvacuity": "The roots (1, −1) satisfy the hypotheses, are collinear through zero and give equality with both sides equal to 6. The roots (1, i) also satisfy the domain hypotheses.",
+    "preparer": "site-publication-39f5299430b5fb9e6e58d4212b0c7f9b0e7c7955",
+    "reviewer": "site-review-5JLL45rWTlSUfuOikVHxEvD9WXtszBmgAiMOIJV9-Sk",
+    "source_sha256": "6d9b9874ddeb4a799fb8115456262dbb92d6587b810634aace6d29b90f305b3a",
+    "target_digest": "c7ed5d0871cc16b183da31d905c693c6e2475e4979a057efac61f1ecf03b59a3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Quanyu Tang",
+      "Teng Zhang"
+    ],
+    "locator": "Section 6, p. 31, Conjecture 6.3, equation (6.9) and the sufficient equality condition immediately following it.",
+    "path": "README.md",
+    "prior_credit": "Tang and Zhang prove the sharp bound with a degree-dependent coefficient of n+3 in Theorem 6.1 and verify the conjecture for n = 2 in Proposition 6.4.",
+    "revision": "39f5299430b5fb9e6e58d4212b0c7f9b0e7c7955",
+    "sha256": "6d9b9874ddeb4a799fb8115456262dbb92d6587b810634aace6d29b90f305b3a"
+  },
+  "source_digest": "6d9b9874ddeb4a799fb8115456262dbb92d6587b810634aace6d29b90f305b3a",
+  "sources": {
+    "README.md": {
+      "sha256": "6d9b9874ddeb4a799fb8115456262dbb92d6587b810634aace6d29b90f305b3a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Derivative\nimport Mathlib.Algebra.Polynomial.Roots\nimport Mathlib.Analysis.Complex.Basic\n\nopen scoped BigOperators\n\nnoncomputable def tangZhangPolynomial {n : ℕ} (z : Fin n → ℂ) : Polynomial ℂ :=\n  Polynomial.X * ∏ j, (Polynomial.X - Polynomial.C (z j))\n\n/-- Conjecture 6.3, including the sufficient condition for equality in (6.9). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 1 ≤ n) (z : Fin n → ℂ), (∀ j, z j ≠ 0) →\n    let lhs := ((tangZhangPolynomial z).derivative.roots.map (fun w => ‖w‖⁻¹ ^ 2)).sum\n    let rhs := 3 * (∑ j, ‖z j‖⁻¹ ^ 2) + ‖∑ j, (z j)⁻¹‖ ^ 2\n    lhs ≤ rhs ∧ ((∀ j, ∃ r : ℝ, z j = (r : ℂ) * z ⟨0, hn⟩) → lhs = rhs)\n",
+    "state": "preparing",
+    "target_digest": "c7ed5d0871cc16b183da31d905c693c6e2475e4979a057efac61f1ecf03b59a3"
+  },
+  "target_id": "proposition"
+}
