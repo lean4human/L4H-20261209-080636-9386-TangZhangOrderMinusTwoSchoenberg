@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-080636-9386-TangZhangOrderMinusTwoSchoenberg",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 1$ and let $z_1,\\ldots,z_n$ be nonzero complex numbers. Set\n$$\nP(Z)=Z\\prod_{j=1}^{n}(Z-z_j),\n$$\nand let $w_1,\\ldots,w_n$ be the zeros of $P'$ counted with multiplicity. Prove or disprove the following conjecture.\n$$\n\\sum_{k=1}^{n}\\frac{1}{|w_k|^2}\n\\le 3\\sum_{j=1}^{n}\\frac{1}{|z_j|^2}\n   + \\left|\\sum_{j=1}^{n}\\frac{1}{z_j}\\right|^2.\n$$\nEquality holds whenever $z_1,\\ldots,z_n$ are all on a single line through the origin.",
+          "title": "Tang–Zhang’s order −2 Schoenberg-type inequality (Conjecture 6.3)",
+          "value": "The conjecture refines the degree-dependent inverse-square bound by incorporating the phases of the reciprocal roots. The inequality $|\\sum_j z_j^{-1}|^2\\le n\\sum_j|z_j|^{-2}$ recovers Theorem 6.1, and even distinct nonzero roots can attain equality in the refined bound when they lie on a line through the origin."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 1$，$z_1,\\ldots,z_n$ 为非零复数。令\n$$\nP(Z)=Z\\prod_{j=1}^{n}(Z-z_j),\n$$\n并令 $w_1,\\ldots,w_n$ 为 $P'$ 的零点，按重数计。证明或否证如下猜想。\n$$\n\\sum_{k=1}^{n}\\frac{1}{|w_k|^2}\n\\le 3\\sum_{j=1}^{n}\\frac{1}{|z_j|^2}\n   + \\left|\\sum_{j=1}^{n}\\frac{1}{z_j}\\right|^2.\n$$\n当 $z_1,\\ldots,z_n$ 都位于同一条经过原点的直线上时，等号成立。",
+          "title": "Tang–Zhang 的 −2 阶 Schoenberg 型不等式（猜想 6.3）",
+          "value": "猜想将根的倒数的相位纳入上界，从而改进只含次数系数的倒数平方和估计。由 $|\\sum_j z_j^{-1}|^2\\le n\\sum_j|z_j|^{-2}$ 可推出定理 6.1。即使非零根互不相同，只要它们位于一条经过原点的直线上，也能在改进后的不等式中取等号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Quanyu Tang",
+          "Teng Zhang"
+        ],
+        "locator": "Section 6, p. 31, Conjecture 6.3, equation (6.9) and the sufficient equality condition immediately following it.",
+        "path": "README.md",
+        "prior_credit": "Tang and Zhang prove the sharp bound with a degree-dependent coefficient of n+3 in Theorem 6.1 and verify the conjecture for n = 2 in Proposition 6.4.",
+        "revision": "39f5299430b5fb9e6e58d4212b0c7f9b0e7c7955",
+        "sha256": "6d9b9874ddeb4a799fb8115456262dbb92d6587b810634aace6d29b90f305b3a"
+      },
+      "state": "preparing",
+      "target_digest": "c7ed5d0871cc16b183da31d905c693c6e2475e4979a057efac61f1ecf03b59a3"
+    }
+  }
 }
